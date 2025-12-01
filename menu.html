@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | La Bella Vista</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background-color: rgba(10, 10, 10, 0.95);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #c9a959;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 35px;
+        }
+        
+        .nav-links a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #c9a959;
+        }
+        
+        .nav-links a.active {
+            color: #c9a959;
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #c9a959;
+            left: 0;
+            bottom: 0;
+        }
+        
+        /* Page Hero */
+        .page-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .page-hero-content h1 {
+            font-size: 3.8rem;
+            margin-bottom: 15px;
+            color: #c9a959;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .page-hero-content p {
+            font-size: 1.4rem;
+            color: #f5f5f5;
+        }
+        
+        /* Menu Section */
+        .menu-section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            color: #c9a959;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Menu Items */
+        .menu-category {
+            margin-bottom: 80px;
+        }
+        
+        .category-title {
+            font-size: 2.3rem;
+            color: #c9a959;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #333;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .menu-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .menu-item {
+            display: flex;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .menu-item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+        
+        .menu-item-content {
+            padding: 25px;
+            flex: 1;
+        }
+        
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .menu-item h3 {
+            font-size: 1.5rem;
+            color: #f5f5f5;
+        }
+        
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #c9a959;
+        }
+        
+        .menu-item p {
+            color: #aaa;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        
+        .ingredients {
+            color: #777;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        /* Beverage List */
+        .beverage-section {
+            background-color: #111;
+        }
+        
+        .beverage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .beverage-category {
+            margin-bottom: 40px;
+        }
+        
+        .beverage-category h3 {
+            font-size: 1.8rem;
+            color: #c9a959;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .beverage-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #333;
+        }
+        
+        .beverage-item:last-child {
+            border-bottom: none;
+        }
+        
+        .beverage-name {
+            font-size: 1.1rem;
+            color: #f5f5f5;
+        }
+        
+        .beverage-description {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 3px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #111;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: #c9a959;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: #aaa;
+            margin-bottom: 15px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: #c9a959;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #1a1a1a;
+            border-radius: 50%;
+            color: #c9a959;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: #c9a959;
+            color: #0a0a0a;
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .menu-items-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+            
+            .menu-item {
+                flex-direction: column;
+            }
+            
+            .menu-item-image {
+                width: 100%;
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-hero-content h1 {
+                font-size: 2.3rem;
+            }
+            
+            .menu-section {
+                padding: 70px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">La Bella Vista</a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="reservations.html">Reservations</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <h1>Our Menu</h1>
+            <p>Exquisite halal dishes crafted with passion and tradition</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Culinary Masterpieces</h2>
+                <p>Each dish is carefully prepared using the finest halal ingredients</p>
+            </div>
+            
+            <!-- Appetizers -->
+            <div class="menu-category">
+                <h2 class="category-title">Appetizers</h2>
+                <div class="menu-items-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-4.0.3&auto=format&fit=crop&w=1769&q=80" alt="Fried Calamari" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Crispy Calamari</h3>
+                                <div class="price">$16.99</div>
+                            </div>
+                            <p>Lightly battered squid rings fried to golden perfection, served with lemon wedges and tartar sauce</p>
+                            <div class="ingredients">Fresh squid, flour, spices, lemon, tartar sauce</div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1772&q=80" alt="Bread Basket" class="menu-item-image">                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Garlic Bread Supreme</h3>
+                                <div class="price">$12.50</div>
+                            </div>
+                            <p>Toasted ciabatta bread with garlic butter, herbs, and melted mozzarella cheese</p>
+                            <div class="ingredients">Ciabatta bread, garlic butter, herbs, mozzarella</div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80" alt="Caprese Salad" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Caprese Salad</h3>
+                                <div class="price">$14.99</div>
+                            </div>
+                            <p>Fresh tomatoes, mozzarella cheese, basil leaves, and balsamic glaze</p>
+                            <div class="ingredients">Tomatoes, mozzarella, basil, olive oil, balsamic reduction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pizzas -->
+            <div class="menu-category">
+                <h2 class="category-title">Artisan Pizzas</h2>
+                <div class="menu-items-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=781&q=80" alt="Margherita Pizza" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Classic Margherita</h3>
+                                <div class="price">$18.99</div>
+                            </div>
+                            <p>Traditional pizza with tomato sauce, fresh mozzarella, basil leaves, and olive oil</p>
+                            <div class="ingredients">Pizza dough, tomato sauce, mozzarella, basil, olive oil</div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1555072956-7758afb20e8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1767&q=80" alt="Pepperoni Pizza" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Pepperoni</h3>
+                                <div class="price">$22.50</div>
+                            </div>
+                            <p>Our signature pizza with halal pepperoni, mozzarella, and our special tomato sauce</p>
+                            <div class="ingredients">Pizza dough, tomato sauce, halal pepperoni, mozzarella</div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=1774&q=80" alt="Vegetable Pizza" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Garden Vegetable</h3>
+                                <div class="price">$20.99</div>
+                            </div>
+                            <p>Loaded with bell peppers, mushrooms, onions, olives, and fresh tomatoes</p>
+                            <div class="ingredients">Pizza dough, tomato sauce, mixed vegetables, mozzarella</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-category">
+                <h2 class="category-title">Main Courses</h2>
+                <div class="menu-items-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=869&q=80" alt="Grilled Salmon" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Grilled Salmon</h3>
+                                <div class="price">$28.50</div>
+                            </div>
+                            <p>Atlantic salmon fillet with lemon butter sauce, steamed vegetables, and rice pilaf</p>
+                            <div class="ingredients">Salmon fillet, lemon, butter, vegetables, rice</div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80" alt="Chicken Dish" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Chicken Piccata</h3>
+                                <div class="price">$24.99</div>
+                            </div>
+                            <p>Breaded chicken breast with lemon-caper sauce, served with roasted potatoes</p>
+                            <div class="ingredients">Chicken breast, lemon, capers, flour, potatoes</div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80" alt="Beef Steak" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Grilled Beef Steak</h3>
+                                <div class="price">$32.99</div>
+                            </div>
+                            <p>8oz halal beef steak with mushroom sauce, mashed potatoes, and grilled asparagus</p>
+                            <div class="ingredients">Beef steak, mushrooms, potatoes, asparagus, herbs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-category">
+                <h2 class="category-title">Desserts</h2>
+                <div class="menu-items-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1623334044303-241021148842?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80" alt="Panna Cotta" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Vanilla Panna Cotta</h3>
+                                <div class="price">$9.99</div>
+                            </div>
+                            <p>Creamy vanilla custard with fresh berry compote and mint garnish</p>
+                            <div class="ingredients">Cream, vanilla, gelatin, mixed berries, mint</div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1624353365286-3f8d62dadadf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1852&q=80" alt="Chocolate Cake" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Chocolate Lava Cake</h3>
+                                <div class="price">$11.50</div>
+                            </div>
+                            <p>Warm chocolate cake with a molten center, served with vanilla ice cream</p>
+                            <div class="ingredients">Dark chocolate, butter, eggs, sugar, vanilla ice cream</div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80" alt="Tiramisu" class="menu-item-image">
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Classic Tiramisu</h3>
+                                <div class="price">$10.99</div>
+                            </div>
+                            <p>Traditional Italian dessert with layers of coffee-soaked ladyfingers and mascarpone cream</p>
+                            <div class="ingredients">Mascarpone, ladyfingers, coffee, cocoa powder, eggs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="menu-section beverage-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Premium Beverages</h2>
+                <p>Refreshing non-alcoholic drinks to complement your meal</p>
+            </div>
+            
+            <div class="beverage-grid">
+                <div class="beverage-category">
+                    <h3>Fresh Juices & Smoothies</h3>
+                    <div class="beverage-item">
+                        <div>
+                            <div class="beverage-name">Orange Sunrise</div>
+                            <div class="beverage-description">Freshly squeezed orange juice with mango puree</div>
+                        </div>
+                        <div class="price">$6</div>
+                    </div>
+                    <div class="beverage-item">
+                        <div>
+                            <div class="beverage-name">Berry Blast Smoothie</div>
+                            <div class="beverage-description">Mixed berries with yogurt and honey</div>
+                        </div>
+                        <div class="price">$7</div>
+                    </div>
+                    <div class="beverage-item">
+                        <div>
+                            <div class="beverage-name">Tropical Paradise</div>
+                            <div class="beverage-description">Pineapple, coconut, and passion fruit blend</div>
+                        </div>
+                        <div class="price">$8</div>
+                    </div>
+                </div>
+                
+                <div class="beverage-category">
+                    <h3>Specialty Mocktails</h3>
+                    <div class="beverage-item">
+                        <div>
+                            <div class="beverage-name">Mint Lemon Sparkler</div>
+                            <div class="beverage-description">Fresh mint, lemon, and sparkling water</div>
+                        </div>
+                        <div class="price">$9</div>
+                    </div>
+                    <div class="beverage-item">
+                        <div>
+                            <div class="beverage-name">Berry Royale</div>
+                            <div class="beverage-description">Mixed berries, lime, and ginger ale</div>
+                        </div>
+                        <div class="price">$10</div>
+                    </div>
+                    <div class="beverage-item">
+                        <div>
+                            <div class="beverage-name">Tropical Sunset</div>
+                            <div class="beverage-description">Orange, pineapple, grenadine, and soda</div>
+                        </div>
+                        <div class="price">$9</div>
+                    </div>
+                </div>
+                
+                <div class="beverage-category">
+                    <h3>Hot Beverages</h3>
+                    <div class="beverage-item">
+                        <div>
+                            <div class="beverage-name">Arabic Coffee</div>
+                            <div class="beverage-description">Traditional coffee with cardamom</div>
+                        </div>
+                        <div class="price">$5</div>
+                    </div>
+                    <div class="beverage-item">
+                        <div>
+                            <div class="beverage-name">Premium Tea Selection</div>
+                            <div class="beverage-description">Choose from our premium tea collection</div>
+                        </div>
+                        <div class="price">$6</div>
+                    </div>
+                    <div class="beverage-item">
+                        <div>
+                            <div class="beverage-name">Hot Chocolate Supreme</div>
+                            <div class="beverage-description">Rich chocolate with whipped cream</div>
+                        </div>
+                        <div class="price">$7</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>La Bella Vista</h3>
+                    <p>An award-winning restaurant offering an exceptional halal fine dining experience with a focus on Italian cuisine.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="menu.html">Our Menu</a>
+                    <a href="reservations.html">Reservations</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Gourmet Avenue, Downtown, City 10001</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@labellavista.com</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 La Bella Vista. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
